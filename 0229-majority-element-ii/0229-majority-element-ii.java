@@ -6,13 +6,13 @@ class Solution {
         for(int num: nums){
             map.put(num, map.getOrDefault(num, 0) + 1);
         }
-        map.forEach((key, value) -> {
-            if(value > n/3) ans.add(key);
-        });
+        // map.forEach((key, value) -> {
+        //     if(value > n/3) ans.add(key);
+        // });
 
-        // for(Map.Entry<Integer, Integer> entry : entrySet()){
-        //     if(entry.getValue() > n/3) ans.add(entry.keyValue());
-        // }
+        for(Map.Entry<Integer, Integer> entry : map.entrySet()){
+            if(entry.getValue() > n/3) ans.add(entry.getKey());
+        }
 
         return ans;
     }
