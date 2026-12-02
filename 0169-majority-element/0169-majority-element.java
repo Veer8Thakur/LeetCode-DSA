@@ -11,7 +11,7 @@ class Solution {
             else{
                 if(cnt > 0) cnt--;
                 else {
-                    cnt = 0;
+                    cnt = 1;
                     curNum = nums[i];
                 }
             }
