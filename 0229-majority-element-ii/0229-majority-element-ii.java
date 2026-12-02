@@ -9,6 +9,11 @@ class Solution {
         map.forEach((key, value) -> {
             if(value > n/3) ans.add(key);
         });
+
+        // for(Map.Entry<Integer, Integer> entry : entrySet()){
+        //     if(entry.getValue() > n/3) ans.add(entry.keyValue());
+        // }
+
         return ans;
     }
 }
