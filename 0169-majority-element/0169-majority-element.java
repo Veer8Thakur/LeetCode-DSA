@@ -6,8 +6,8 @@ class Solution {
         for(int i = 1; i<n; i++){
             if(nums[i] == curNum) {
                 cnt++;
-                curNum = nums[i];
-            }
+            }   
+            
             else{
                 if(cnt > 0) cnt--;
                 else {
