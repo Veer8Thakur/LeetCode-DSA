@@ -1,23 +1,40 @@
+// class Solution {
+//     public int maxProduct(int[] nums) {
+//         int max = nums[0], min = nums[0], res = nums[0];
+//         for(int i = 1; i<nums.length; i++){
+//             if(nums[i] < 0){
+//                 int temp = max;
+//                 max = min;
+//                 min = temp;
+//             }
+//             max = Math.max(nums[i], nums[i] * max);
+//             min = Math.min(nums[i], nums[i] * min);
+//             res = Math.max(max, res);
+//         }
+//         return res;
+//     }
+// }
+
 class Solution {
     public int maxProduct(int[] nums) {
         int n = nums.length;
-        int maxProd = 1, minProd = 1;
-        int res = 0;
-        if(n == 1) return nums[0];
+        int ans = nums[0];
 
-        for(int num: nums){
-            // if(num == 0) continue;
-           
-            if(num <= 0){
-                int t = maxProd;
-                maxProd = minProd;
-                minProd = t;
-            }
-                maxProd = Math.max(num, num * maxProd);
-                minProd = Math.min(num, num * minProd);  
-            
-            res = Math.max(res, Math.max(maxProd, minProd));
+        // traverse from left to right
+        int product = 1;
+        for(int i = 0; i<n; i++){
+            product *= nums[i];
+            ans = Math.max(product, ans);
+            if(product == 0) product = 1;
         }
-        return res;
+
+        // traverse from right to left
+        product = 1;
+        for(int i=n-1; i>=0; i--){
+            product *= nums[i];
+            ans = Math.max(product, ans);
+            if(product==0) product = 1;
+        }
+        return ans;
     }
 }
